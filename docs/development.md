@@ -18,9 +18,38 @@ cargo run --release --locked --bin picfavr -- testdata
 cargo run --release --locked --bin picfavr-collect -- testdata
 ```
 
-Supply your own `testdata/` folder with copies of a few photos, or omit
-`-- testdata` to use the folder picker. Both programs can write to the
-selected folder. Use a separate, disposable destination for copy tests.
+Supply your own `testdata/` folder with copies of a few photos. Omit
+`-- testdata` to test startup without arguments: both programs should show
+an empty window with a title bar and **Open folder…** button. Check that
+`Ctrl+O` opens the picker. Both programs can write to the selected
+folder. Use a separate, disposable destination for copy tests.
+
+## Windows startup checks
+
+Run these commands from `target\release` in a fresh PowerShell window.
+Both programs default to Direct3D 12. To check for an existing override
+and test the default, run each line separately:
+
+```powershell
+$env:WGPU_BACKEND
+Remove-Item Env:WGPU_BACKEND -ErrorAction SilentlyContinue
+.\picfavr.exe
+```
+
+For comparison, set `$env:WGPU_BACKEND = 'gl'` and launch the executable
+again from the same shell to try OpenGL. Substitute `picfavr-collect.exe`
+to check Collect. Close the shell to discard these environment changes.
+
+If a window fails to open, record the error from the native dialog.
+A driver crash can terminate the process before any dialog appears.
+Use **Win+R** → `perfmon /rel` to find the faulting module and exception
+code in Windows Reliability Monitor. To capture the process exit code,
+run these two lines separately, waiting for the program to exit:
+
+```powershell
+$p = Start-Process .\picfavr.exe -Wait -PassThru
+'0x{0:X8}' -f $p.ExitCode
+```
 
 ## Check the workflow
 

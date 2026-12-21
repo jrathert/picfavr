@@ -9,6 +9,7 @@ pub mod language;
 pub mod metadata;
 pub mod photos;
 pub mod ratings;
+pub mod startup;
 
 use std::{ffi::OsString, path::PathBuf};
 
@@ -43,7 +44,7 @@ impl<T: Send + 'static> Loading<T> {
 }
 
 /// Parse arguments after the program name, keeping the native path intact.
-/// `Ok(None)` tells either application to open its folder picker.
+/// `Ok(None)` lets either application start with an empty window.
 pub fn folder_argument(
     mut args: impl Iterator<Item = OsString>,
 ) -> Result<Option<PathBuf>, &'static str> {

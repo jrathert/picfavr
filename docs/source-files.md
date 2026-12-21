@@ -8,6 +8,7 @@ See [Architecture](architecture.md) for how data flows between modules and
 | Source file | Responsibility |
 | --- | --- |
 | [`src/lib.rs`](../src/lib.rs) | Exposes shared modules, parses the folder argument and runs folder scans on a worker. |
+| [`src/startup.rs`](../src/startup.rs) | Configures the graphics backend, launches either native window and displays errors returned at startup. |
 | [`src/cache.rs`](../src/cache.rs) | Validates cached dates, supplies filesystem fallbacks and sorts photos chronologically. |
 | [`src/metadata.rs`](../src/metadata.rs) | Defines `Photo` and reads EXIF capture and digitization times. |
 | [`src/language.rs`](../src/language.rs) | Selects the system language and contains all English and German labels, messages and number formatting. |
@@ -20,7 +21,7 @@ Files in `src/bin/picfavr/`:
 
 | Source file | Responsibility |
 | --- | --- |
-| [`main.rs`](../src/bin/picfavr/main.rs) | Starts the full-screen rating window and passes the optional folder to `Viewer`. |
+| [`main.rs`](../src/bin/picfavr/main.rs) | Sets the initial window size and starts the reviewer through the shared launcher. |
 | [`viewer.rs`](../src/bin/picfavr/viewer.rs) | Handles the reviewer dialog, navigation, rating keys, temporary rotation, star drawing, progress, save requests and error recovery. |
 
 ## PicFavr Collect — organizer

@@ -1,4 +1,4 @@
-//! Photo discovery and decoding for the full-screen viewer and hover previews.
+//! Photo discovery and decoding for the viewer and hover previews.
 //! Each [`Request`] has its own reply channel so callers can ignore stale results.
 
 use crate::language::current;

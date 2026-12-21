@@ -58,7 +58,8 @@ impl Language {
         date: "Date taken", "Aufnahmedatum";
         cancel: "Cancel", "Abbrechen";
         ok: "OK", "OK";
-        invalid_args: "Pass a single folder path or leave it out to choose a folder.", "Gib einen einzelnen Ordnerpfad an oder wähle beim Start einen Ordner aus.";
+        invalid_args: "Pass a single folder path or leave it out to choose a folder.", "Gib einen einzelnen Ordnerpfad an oder wähle den Ordner im Programm aus.";
+        window_error: "The application window could not open or continue running.", "Das Programmfenster konnte nicht geöffnet oder weiter ausgeführt werden.";
         no_photos: "No supported photos in this folder.", "Dieser Ordner enthält keine unterstützten Fotos.";
         folder_error: "Cannot open folder", "Ordner kann nicht geöffnet werden";
         invalid_document: "Unsupported format, version or score.", "Ungültiges Format, unbekannte Version oder ungültige Bewertung.";

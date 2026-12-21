@@ -25,6 +25,7 @@ PicFavr/
 │   ├── metadata.rs           EXIF extraction
 │   ├── photos.rs
 │   ├── ratings.rs
+│   ├── startup.rs            native windows and graphics configuration
 │   └── bin/
 │       ├── picfavr/
 │       │   ├── main.rs       binary crate root: picfavr

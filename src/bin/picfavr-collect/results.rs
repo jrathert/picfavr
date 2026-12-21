@@ -100,7 +100,7 @@ pub struct Results {
 }
 
 impl Results {
-    /// Open a command-line folder or request the native picker on the first frame.
+    /// Scan a supplied folder immediately. Otherwise wait for Open folder or Ctrl+O.
     pub fn new(ctx: Context, folder: Option<PathBuf>) -> Self {
         ctx.set_theme(egui::Theme::Dark);
         ctx.global_style_mut(|s| s.interaction.tooltip_delay = 0.3);
@@ -108,7 +108,7 @@ impl Results {
             loading: None,
             pending_folder: PathBuf::new(),
             folder: None,
-            pick_folder: folder.is_none(),
+            pick_folder: false,
             summary: Summary::default(),
             sort: (Column::Average, false),
             thumbs: Thumbnails {
@@ -484,6 +484,16 @@ impl eframe::App for Results {
             }
         }
     }
+}
+
+/// A launch without arguments should leave Collect idle until the user chooses a folder.
+#[test]
+fn startup_without_folder_waits_for_user() {
+    let app = Results::new(Context::default(), None);
+    assert!(!app.pick_folder);
+    assert!(app.folder.is_none());
+    assert!(app.loading.is_none());
+    assert!(app.summary.rows.is_empty());
 }
 
 /// Exercise the actual egui table with pointer input and no native window.

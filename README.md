@@ -1,4 +1,4 @@
-# PicFavr 0.7
+# PicFavr 0.7.1
 
 Rate photos independently, then compare scores and copy the family favorites.
 Both programs work on one folder of JPEG, PNG and HEIC/HEIF photos. They skip
@@ -6,11 +6,13 @@ subfolders and leave the source photos untouched.
 
 | Windows executable | Who uses it | What it does |
 | --- | --- | --- |
-| `picfavr.exe` | Each reviewer | View photos full screen and assign stars |
+| `picfavr.exe` | Each reviewer | View photos and assign stars |
 | `picfavr-collect.exe` | The organizer | Compare saved ratings and copy selected originals |
 
-Double-click either program to choose a folder, or pass the folder path as its
-only argument. Reviewers need only `picfavr.exe`.
+Double-click either program to open an empty, resizable window. Click
+**Open folder…** or press `Ctrl+O` to choose a folder. You can also pass
+a folder path as the only argument to open it directly. Reviewers need
+only `picfavr.exe`.
 
 **Working on the code?** Start with the [developer guide](docs/development.md)
 for setup, verification and a short walkthrough of both programs.
@@ -86,6 +88,12 @@ results. See [Saving and recovery](docs/saving-strategy.md).
 
 Collect reads a snapshot of saved ratings. Reopen the folder to refresh it.
 On macOS, use `Cmd` for the `Ctrl` shortcuts in both programs.
+
+## Startup troubleshooting
+
+Both programs use Direct3D 12 by default on Windows. If an error dialog
+appears, keep the technical details for troubleshooting. If the program
+closes silently, see [Windows startup checks](docs/development.md#windows-startup-checks).
 
 ## Build and explore
 

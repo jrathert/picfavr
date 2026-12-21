@@ -6,8 +6,9 @@ favorites without editing the originals.
 
 ## Scope
 
-- **PicFavr** presents JPEG, PNG and HEIC/HEIF photos full screen in chronological
-  order. Reviewers can browse, temporarily rotate a photo, and assign, revise
+- **PicFavr** starts in a normal window and presents JPEG, PNG and HEIC/HEIF
+  photos in chronological order. Reviewers can toggle full screen with `F11`,
+  browse, temporarily rotate a photo, and assign, revise
   or clear scores with the keyboard.
 - **Personal ratings** belong to one reviewer and one folder. Each reviewer
   chooses a key convention. Five stars always represents the highest rating.

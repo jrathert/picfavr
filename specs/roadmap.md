@@ -1,6 +1,6 @@
 # PicFavr roadmap
 
-## 0.7 — Local use
+## 0.7.1 — Local use
 
 The [product scope](mission.md) covers two Windows desktop tools: PicFavr
 for independent reviews and PicFavr Collect for comparing and copying favorites.

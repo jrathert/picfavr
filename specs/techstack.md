@@ -3,7 +3,7 @@
 | Area | Technology and purpose |
 | --- | --- |
 | Language and build | Rust 2024 edition, Rust 1.95 or newer. One Cargo package builds a shared library and two executables. |
-| Desktop UI | `eframe` hosts the windows, `egui` draws controls, `wgpu` renders them and `rfd` provides native dialogs. |
+| Desktop UI | `eframe` hosts the windows, `egui` draws controls, `wgpu` renders them (Direct3D 12 by default on Windows) and `rfd` provides native dialogs. |
 | Localization | `sys-locale` supplies the preferred system locale. Both programs compile the [English and German translations](../src/language.rs) into their executables. |
 | Results table | `egui_extras::TableBuilder` provides fixed headers and scrollable rows. |
 | Photos | `image` decodes JPEG and PNG. `zune-heic` includes an HEVC decoder for HEIC/HEIF still images. |

@@ -155,8 +155,7 @@ fn draw_stars(ui: &mut egui::Ui, score: u8) {
 }
 
 impl Viewer {
-    /// Creates a viewer and starts its worker. `Self` means `Viewer` here.
-    /// A missing folder (`None`) tells the first UI frame to show the picker.
+    /// Only a command-line folder starts a scan. Otherwise wait for Open folder or Ctrl+O.
     pub fn new(ctx: Context, folder: Option<PathBuf>) -> Self {
         ctx.set_theme(egui::Theme::Dark);
         Self {
@@ -165,7 +164,7 @@ impl Viewer {
             index: 0,
             display: Display::Message(current().choose_photos().into()),
             requests: loader(ctx),
-            open_dialog: folder.is_none(),
+            open_dialog: false,
             initial_folder: folder,
             prompt: None,
             review: None,
@@ -545,6 +544,18 @@ impl eframe::App for Viewer {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Neither launch path should request a native dialog on the first frame.
+    #[test]
+    fn startup_waits_for_explicit_folder_choice() {
+        for folder in [None, Some(PathBuf::from("Photos"))] {
+            let viewer = Viewer::new(Context::default(), folder.clone());
+            assert!(!viewer.open_dialog);
+            assert_eq!(viewer.initial_folder, folder);
+            assert!(viewer.prompt.is_none());
+            assert!(matches!(viewer.display, Display::Message(_)));
+        }
+    }
 
     /// Simulate key presses on a real texture, including held and modified keys.
     #[test]

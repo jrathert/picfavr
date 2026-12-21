@@ -22,6 +22,19 @@ PicFavr and PicFavr Collect share a Rust library and exchange data through
   filenames. The date cache can be rebuilt from photos; ratings cannot.
   The Cargo package version and the two JSON schema versions are independent.
 
+## Window startup
+
+Both entry points call [`startup::run`](../src/startup.rs). On Windows,
+the default `wgpu` instance enables only Direct3D 12. Restricting discovery
+before adapter selection avoids probing Vulkan drivers that can crash during
+initialization. An explicit `WGPU_BACKEND` overrides this choice. Linux and
+macOS use the framework defaults.
+
+Startup errors returned by `eframe` appear in a native dialog, independent
+of the graphics renderer. See [Windows startup checks](development.md#windows-startup-checks)
+for diagnostics. Without a folder argument, both programs open an empty
+window and wait for **Open folder…** or `Ctrl+O`.
+
 ## UI and background work
 
 `eframe` calls each application's `ui` method to draw a frame. In this
